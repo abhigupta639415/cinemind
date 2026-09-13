@@ -61,26 +61,72 @@ const Login = () => {
   const toggleSignIn = ()=> {
     setIsSignedIn(!IsSignedIn) ;
   }
+
   return (
-    <div>
+    <div className='relative min-h-screen'>
 
-        <Header />
+      {/* Full-viewport background image */}
+      <div className='fixed inset-0 -z-10'>
+        <img
+          src={BG_URL}
+          alt="Netflix Background"
+          className='w-full h-full object-cover'
+        />
+        {/* Dark overlay for readability */}
+        <div className='absolute inset-0 bg-black/60' />
+      </div>
 
-        <div className='absolute'>
-        <img src= {BG_URL } alt="Netflix Background"  />
-        </div>
+      {/* Header sits on top */}
+      <Header />
 
-        <div>
-          <form onSubmit={(e)=>e.preventDefault()} className="absolute bg-black p-12 w-4/12 my-36 mx-auto left-0 right-0 text-white bg-opacity-80 rounded-lg">
-            <h1 className='text-3xl font-bold mb-4'>{IsSignedIn?"Sign In":"Sign Up"}</h1>
-            {!IsSignedIn && <input  className='p-4 my-4 w-full bg-gray-600' type='text' placeholder='Full Name'></input>}
-            <input ref={email} className='p-4 my-4 w-full bg-gray-600' type="email" placeholder='Email Address'/>
-            <input ref={password} className='p-4 my-4 w-full bg-gray-600' type="password" placeholder='Password'/>
-            <p className='text-red-500 text-lg'>{errorMessage}</p>
-            <button className='p-4 my-6 bg-red-700 w-full hover:bg-red-800 rounded-xl' onClick={handleButtomClick}>{IsSignedIn?"Login":"Sign Up"}</button>
-            <p className='p-2 my-4' onClick={toggleSignIn}>{IsSignedIn?"New to ABHI-FLIX?":"Already have an account?"} <span className='text-blue-500 cursor-pointer'> {IsSignedIn?"Sign up now":"Log in now"}</span></p>
-          </form>
-        </div>
+      {/* Centered form container */}
+      <div className='flex min-h-screen items-center justify-center px-4 py-24'>
+        <form
+          onSubmit={(e) => e.preventDefault()}
+          className="bg-black bg-opacity-80 rounded-lg p-8 md:p-12 w-full max-w-xs sm:max-w-sm md:max-w-md text-white"
+        >
+          <h1 className='text-2xl md:text-3xl font-bold mb-4'>
+            {IsSignedIn ? "Sign In" : "Sign Up"}
+          </h1>
+
+          {!IsSignedIn && (
+            <input
+              className='p-3 md:p-4 my-3 w-full bg-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-red-500'
+              type='text'
+              placeholder='Full Name'
+            />
+          )}
+
+          <input
+            ref={email}
+            className='p-3 md:p-4 my-3 w-full bg-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-red-500'
+            type="email"
+            placeholder='Email Address'
+          />
+          <input
+            ref={password}
+            className='p-3 md:p-4 my-3 w-full bg-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-red-500'
+            type="password"
+            placeholder='Password'
+          />
+
+          <p className='text-red-400 text-sm min-h-[1.25rem]'>{errorMessage}</p>
+
+          <button
+            className='p-3 md:p-4 my-4 bg-red-700 w-full hover:bg-red-800 rounded-xl font-semibold text-base transition-colors'
+            onClick={handleButtomClick}
+          >
+            {IsSignedIn ? "Login" : "Sign Up"}
+          </button>
+
+          <p className='text-sm text-gray-300 mt-2' onClick={toggleSignIn}>
+            {IsSignedIn ? "New to ABHI-FLIX?" : "Already have an account?"}{' '}
+            <span className='text-blue-400 cursor-pointer hover:underline'>
+              {IsSignedIn ? "Sign up now" : "Log in now"}
+            </span>
+          </p>
+        </form>
+      </div>
 
     </div>
   )

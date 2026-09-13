@@ -9,15 +9,16 @@ const GptSearchBar = () => {
     const dispatch = useDispatch() ;
     const language = useSelector(store => store.config.lang)
     const searchText = useRef(null)
-    const searchMovies = async (movie)=>{
+
+    const searchMovies = async (movie) => {
         const data = await fetch(
             "https://api.themoviedb.org/3/search/movie?query="
-            +movie+
+            + movie +
             "&include_adult=false&language=en-US&page=1" ,
             API_OPTIONS
         )
         const json = await data.json() 
-        return  json.results ;
+        return json.results ;
     }
 
     const handleGptSearch = async () => {
@@ -28,7 +29,7 @@ const GptSearchBar = () => {
             + " Only give me name of 5 movies,comma separated like: eg - Sholay, Gaddar, KGF, Dhurandar, Kalki"
 
         const gptResults = await client.chat.completions.create({  
-            model: "openai/gpt-4o-mini",  // 
+            model: "openai/gpt-4o-mini",
             messages: [
                 {
                     role: "user",
@@ -39,7 +40,7 @@ const GptSearchBar = () => {
         });
         const gptMovies = gptResults.choices[0].message.content.split(",");
         console.log(gptMovies)
-        const promiseArray = gptMovies.map((movie)=>searchMovies(movie)) ;
+        const promiseArray = gptMovies.map((movie) => searchMovies(movie)) ;
         const tmdbResults = await Promise.all(promiseArray) ;
 
         dispatch(addGptMovies({ movieName: gptMovies, movieResults: tmdbResults }));
@@ -48,18 +49,28 @@ const GptSearchBar = () => {
     }
 
     return (
-        <div className='pt-[8%] flex justify-center'>
-            <form className='w-1/2 bg-black grid grid-cols-12 rounded-lg'
-                onSubmit={(e) => e.preventDefault()}>
-                <input type="text"
-                    ref={searchText}
-                    placeholder={Language[language]?.gptPlaceholder}
-                    className='p-4 m-3 col-span-10 rounded-lg'
-                />
-                <button type='submit' className='bg-red-700 py-2 px-4 text-white m-3 col-span-2 rounded-xl'
-                    onClick={handleGptSearch}>
-                    {Language[language]?.search}
-                </button>
+        // pt-20 clears the fixed header; responsive width grows with screen size
+        <div className='pt-20 md:pt-24 flex justify-center px-4'>
+            <form
+                className='w-full max-w-xs sm:max-w-md md:max-w-xl lg:max-w-2xl bg-black/80 rounded-xl shadow-lg overflow-hidden'
+                onSubmit={(e) => e.preventDefault()}
+            >
+                {/* Stack vertically on mobile, side-by-side on sm+ */}
+                <div className='flex flex-col sm:flex-row'>
+                    <input
+                        type="text"
+                        ref={searchText}
+                        placeholder={Language[language]?.gptPlaceholder}
+                        className='flex-1 p-3 sm:p-4 text-sm sm:text-base text-black rounded-t-xl sm:rounded-l-xl sm:rounded-tr-none focus:outline-none focus:ring-2 focus:ring-red-500 w-full'
+                    />
+                    <button
+                        type='submit'
+                        className='bg-red-700 text-white px-5 py-3 sm:py-4 text-sm sm:text-base font-semibold hover:bg-red-800 transition-colors rounded-b-xl sm:rounded-r-xl sm:rounded-bl-none whitespace-nowrap w-full sm:w-auto'
+                        onClick={handleGptSearch}
+                    >
+                        {Language[language]?.search}
+                    </button>
+                </div>
             </form>
         </div>
     )
