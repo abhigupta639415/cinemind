@@ -1,19 +1,25 @@
-import { API_OPTIONS } from '../utility/constant';
-import { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
-import { addNowPlayingMovies } from '../utility/moviesSlice';
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { addNowPlayingMovies } from "../utility/moviesSlice";
+import { getNowPlayingMovies } from "../utility/tmdbApi";
 
 const useNowPlayingMovies = () => {
-  const dispatch = useDispatch() ;
+  const dispatch = useDispatch();
+  const nowPlayingMovies = useSelector((state) => state.movies.nowPlayingMovies);
 
-  const getNowPlayingMovies = async () => {
-    const response = await fetch('https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=1', API_OPTIONS) ;
-    const data = await response.json() ;
-    console.log(data.results) ;
-    dispatch(addNowPlayingMovies(data.results)) ;
-  }
-  useEffect( () => {
-    getNowPlayingMovies() ;
-  }, []) ;
-}
-export default useNowPlayingMovies ;
+  const fetchMovies = async () => {
+    const movies = await getNowPlayingMovies();
+    if (movies && movies.length > 0) {
+      dispatch(addNowPlayingMovies(movies));
+    }
+  };
+
+  useEffect(() => {
+    // Only fetch if not already present in Redux store (caching)
+    if (!nowPlayingMovies) {
+      fetchMovies();
+    }
+  }, [nowPlayingMovies]);
+};
+
+export default useNowPlayingMovies;

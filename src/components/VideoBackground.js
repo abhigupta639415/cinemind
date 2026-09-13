@@ -1,39 +1,81 @@
-import React from 'react'
-import { API_OPTIONS } from '../utility/constant'
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
+import { getMovieVideos } from "../utility/tmdbApi";
+import { TMDB_BACKDROP_URL } from "../utility/constant";
 
+const VideoBackground = ({ id, backdrop_path }) => {
+  const [trailerKey, setTrailerKey] = useState(null);
+  const [loading, setLoading] = useState(true);
 
+  useEffect(() => {
+    if (!id) return;
 
-const VideoBackground = ({ id }) => {
-    const [tailerId, setTailerId] = useState() ;
+    let isMounted = true;
+    setLoading(true);
 
-    const getMovie = async () => {
-        const data = await fetch(`https://api.themoviedb.org/3/movie/${id}/videos?language=en-US`, API_OPTIONS);
-        const response = await data.json() ;
-        console.log(response) ;
+    const fetchTrailer = async () => {
+      const videos = await getMovieVideos(id);
+      if (!isMounted) return;
 
-        const filterData = response.results.find( (item) => item.type === "Trailer") ;
-        const tailer = filterData ? filterData : response.results[0] ;
-        setTailerId(tailer.key) ;
-    } ;
-    useEffect(() => {
-        getMovie() ;
-    }, []) ;
+      if (videos && videos.length > 0) {
+        // Preference: Official Trailer > Trailer > Teaser > Any YouTube video
+        const official = videos.find(
+          (v) =>
+            v.site === "YouTube" &&
+            v.type === "Trailer" &&
+            v.name?.toLowerCase().includes("official")
+        );
+        const anyTrailer = videos.find(
+          (v) => v.site === "YouTube" && v.type === "Trailer"
+        );
+        const teaser = videos.find(
+          (v) => v.site === "YouTube" && v.type === "Teaser"
+        );
+        const fallback = videos.find((v) => v.site === "YouTube");
+
+        const selected = official || anyTrailer || teaser || fallback;
+        if (selected?.key) {
+          setTrailerKey(selected.key);
+        } else {
+          setTrailerKey(null);
+        }
+      } else {
+        setTrailerKey(null);
+      }
+      setLoading(false);
+    };
+
+    fetchTrailer();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [id]);
 
   return (
-    // overflow-hidden prevents the iframe from causing horizontal scroll
-    <div className='w-full overflow-hidden'>
+    <div className="w-full aspect-video overflow-hidden bg-black relative">
+      {trailerKey ? (
         <iframe
-            className='w-full aspect-video'
-            src={`https://www.youtube.com/embed/${tailerId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${tailerId}`} 
-            title="YouTube video player" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-        >    
-        </iframe>
-    </div>
-  )
-}
+          className="w-full h-full aspect-video scale-125 pointer-events-none"
+          src={`https://www.youtube.com/embed/${trailerKey}?autoplay=1&mute=1&controls=0&loop=1&playlist=${trailerKey}&rel=0`}
+          title="Featured Movie Trailer"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+        />
+      ) : backdrop_path ? (
+        /* Graceful fallback: render high-res backdrop if trailer is unavailable */
+        <img
+          src={TMDB_BACKDROP_URL + backdrop_path}
+          alt="Hero Background"
+          className="w-full h-full object-cover"
+        />
+      ) : (
+        <div className="w-full h-full bg-zinc-900" />
+      )}
 
-export default VideoBackground
+      {/* Top and bottom subtle overlay gradients */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50 pointer-events-none" />
+    </div>
+  );
+};
+
+export default VideoBackground;
