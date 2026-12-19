@@ -55,7 +55,7 @@ const MoviesCard = ({ movie, poster_path }) => {
           className="w-full h-full object-cover"
         />
       ) : (
-        /* Clean Netflix-style fallback poster for missing TMDB images */
+        /* Clean CineMind-style fallback poster for missing TMDB images */
         <div className="w-full h-full flex flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-zinc-800 to-zinc-900 border border-zinc-700">
           <span className="text-xl sm:text-2xl mb-1 opacity-70">🎬</span>
           <span className="text-[10px] sm:text-xs text-zinc-300 font-semibold line-clamp-3 leading-tight">

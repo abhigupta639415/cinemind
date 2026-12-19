@@ -1,31 +1,21 @@
-# We Creating a Netflix-GPT 
-   -Create react app
-   -Configure tailwind
-  - Header
-  - Login Form
-  - Sign In && Sign Up
-  - Form Validation
-  - UseRef Hook
-  - Firebase Setup
-  - Deploying our app to production
-  - Create Sign Up Account
-  - Impliment Sign In user api
-  - Created Redux-Store with userSlice
-  - Implimented Sign Out feature 
-  - Fetch Movies From TMDB api Provider
-  - custom hook for nowPlayingMovies
-  - fetch data for tailer video
-  - Embedded the youtube video
-  - make container more beutifull 
+# CineMind — AI-Powered Movie Discovery
 
+An AI-powered movie discovery and recommendation app built with **React**, **Tailwind CSS**, **Redux Toolkit**, **Firebase Authentication**, **TMDB API**, and **OpenAI / OpenRouter**.
 
+## Features
+- Header with responsive CineMind branding and language switcher (English / Hindi)
+- Login & Sign Up authentication with Firebase and form validation (`useRef`)
+- Redux store with `user`, `movies`, `gpt`, and `config` slices
+- Sign Out flow and protected browse experience
+- Dynamic movie catalog fetched from TMDB API (Now Playing, Popular, Top Rated, Upcoming, Horror, Comedy, Trending, Popular in India)
+- Hero trailer background with YouTube embed and graceful backdrop fallback
+- Movie Details & Trailer modal
+- AI-powered GPT Search with curated default suggestions, clickable prompt chips, loading skeletons, empty/error states, and reset to suggestions
 
-
-
- ---------------------------------------
-
-
- - Header
- - Movie title & Movie Description
-
- --------------------------------------------
+## Tech Stack
+- React & React Router
+- Tailwind CSS
+- Redux Toolkit
+- Firebase Auth
+- TMDB API
+- OpenAI / OpenRouter API

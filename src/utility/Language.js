@@ -1,14 +1,76 @@
-
 const Language = {
-     en : {
-        search : "Search",
-        gptPlaceholder : "Search for movies, TV shows, genres, etc."
-     } ,
-     hindi : {
-        search : "खोज" ,
-        gptPlaceholder : "फ़िल्मों, टीवी शो, शैलियों आदि की खोज करें।"
-     }
+  en: {
+    search: "Search",
+    searching: "Searching...",
+    gptPlaceholder: "Search for movies, TV shows, moods, or ask AI...",
+    gptHeading: "Discover with CineMind AI",
+    gptSubheading: "Describe a mood, genre, or favorite movie — or pick a prompt below.",
+    suggestedForYou: "Suggested for you",
+    tryPrompts: "Try asking",
+    suggestionChips: [
+      "Feel-good Bollywood comedies",
+      "Mind-bending sci-fi thrillers",
+      "Best Telugu action movies",
+      "Romantic movies for date night",
+      "Underrated crime thrillers",
+      "Movies like Interstellar",
+      "Binge-worthy web series",
+    ],
+    trendingNow: "Trending Now",
+    topRated: "Top Rated",
+    popularInIndia: "Popular in India",
+    clearBackToSuggestions: "Clear / Back to suggestions",
+    resultsFor: "AI Recommendations for",
+    emptyQueryError: "Please enter a movie mood, genre, or title to search.",
+    noSuggestionsError: "No movie suggestions received. Please try another query.",
+    noResultsTitle: "No matching movies found",
+    noResultsSubtitle: "We couldn't find TMDB matches for that query. Try a different prompt or go back to suggestions.",
+    searchFailedError: "Search failed. Please check your connection, API key, or try a different search term.",
+    recommendationsErrorTitle: "Unable to load movie recommendations right now.",
+    recommendationsErrorSubtitle: "Please check your TMDB API key or network connection and try again.",
+    retry: "Retry",
+    homepage: "Homepage",
+    gptSearchToggle: "GPT Search",
+    signOut: "Sign Out",
+    movieListEmpty: "No movies found for this title.",
+    loadingRecommendations: "Finding the best picks for you...",
+  },
+  hindi: {
+    search: "खोजें",
+    searching: "खोज रहे हैं...",
+    gptPlaceholder: "फ़िल्मों, टीवी शो, मूड की खोज करें या AI से पूछें...",
+    gptHeading: "CineMind AI के साथ खोजें",
+    gptSubheading: "कोई मूड, शैली या पसंदीदा फ़िल्म लिखें — या नीचे दिए सुझाव चुनें।",
+    suggestedForYou: "आपके लिए सुझाव",
+    tryPrompts: "ये पूछकर देखें",
+    suggestionChips: [
+      "फ़ील-गुड बॉलीवुड कॉमेडी",
+      "दिमाग घुमा देने वाली साइ-फ़ाई थ्रिलर",
+      "बेस्ट तेलुगु एक्शन फ़िल्में",
+      "डेट नाइट के लिए रोमांटिक फ़िल्में",
+      "कम चर्चित क्राइम थ्रिलर",
+      "Interstellar जैसी फ़िल्में",
+      "बिंज-वॉर्थ वेब सीरीज़",
+    ],
+    trendingNow: "अभी ट्रेंडिंग",
+    topRated: "टॉप रेटेड",
+    popularInIndia: "भारत में लोकप्रिय",
+    clearBackToSuggestions: "साफ़ करें / सुझावों पर लौटें",
+    resultsFor: "AI सुझाव इसके लिए",
+    emptyQueryError: "कृपया खोजने के लिए कोई मूड, शैली या फ़िल्म का नाम लिखें।",
+    noSuggestionsError: "कोई फ़िल्म सुझाव नहीं मिला। कृपया कोई दूसरा प्रश्न आज़माएँ।",
+    noResultsTitle: "कोई मेल खाने वाली फ़िल्म नहीं मिली",
+    noResultsSubtitle: "इस खोज के लिए TMDB पर कोई परिणाम नहीं मिला। कृपया दूसरा सुझाव आज़माएँ या वापस लौटें।",
+    searchFailedError: "खोज विफल रही। कृपया अपना कनेक्शन, API कुंजी जाँचें या दूसरा शब्द आज़माएँ।",
+    recommendationsErrorTitle: "अभी फ़िल्म सुझाव लोड नहीं हो पा रहे हैं।",
+    recommendationsErrorSubtitle: "कृपया अपनी TMDB API कुंजी या नेटवर्क कनेक्शन जाँचें और फिर से प्रयास करें।",
+    retry: "पुनः प्रयास करें",
+    homepage: "होमपेज",
+    gptSearchToggle: "GPT खोज",
+    signOut: "साइन आउट",
+    movieListEmpty: "इस शीर्षक के लिए कोई फ़िल्म नहीं मिली।",
+    loadingRecommendations: "आपके लिए बेहतरीन फ़िल्में ढूँढ रहे हैं...",
+  },
+};
 
-} ;
-
-export default Language
+export default Language;

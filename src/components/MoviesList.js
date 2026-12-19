@@ -1,10 +1,10 @@
 import React from "react";
 import MoviesCard from "./MoviesCard";
 
-const MovieListSkeleton = () => {
+export const MovieListSkeleton = ({ count = 6 }) => {
   return (
     <div className="flex gap-2 sm:gap-3 py-2 flex-nowrap">
-      {[...Array(6)].map((_, i) => (
+      {[...Array(count)].map((_, i) => (
         <div
           key={i}
           className="
@@ -15,7 +15,7 @@ const MovieListSkeleton = () => {
             lg:w-48 lg:h-72
             xl:w-56 xl:h-84
             rounded-md
-            bg-zinc-800/60
+            bg-zinc-800/70
             animate-pulse
           "
         />
@@ -24,8 +24,9 @@ const MovieListSkeleton = () => {
   );
 };
 
-const MoviesList = ({ title, movies }) => {
-  const isLoading = !movies || movies.length === 0;
+const MoviesList = ({ title, movies, isLoading, emptyMessage }) => {
+  const showSkeleton = typeof isLoading === "boolean" ? isLoading : !movies;
+  const isEmpty = !showSkeleton && (!movies || movies.length === 0);
 
   return (
     <div className="py-2 md:py-3">
@@ -36,8 +37,12 @@ const MoviesList = ({ title, movies }) => {
 
       {/* Horizontal scroll container — only this row scrolls, not the page */}
       <div className="flex overflow-x-auto scrollbar-hide px-3 sm:px-5">
-        {isLoading ? (
+        {showSkeleton ? (
           <MovieListSkeleton />
+        ) : isEmpty ? (
+          <p className="text-xs sm:text-sm text-zinc-400 italic py-4">
+            {emptyMessage || "No movies found."}
+          </p>
         ) : (
           <div className="flex gap-2 sm:gap-3 py-2 flex-nowrap">
             {movies.map((movie) => (

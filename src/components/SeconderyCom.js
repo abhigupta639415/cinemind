@@ -7,14 +7,14 @@ const SeconderyCom = () => {
 
   return (
     <div className="bg-black">
-      {/* Responsive negative margin: gives Netflix-style hero overlap */}
+      {/* Responsive negative margin: gives cinematic hero overlap */}
       <div className="-mt-8 sm:-mt-16 md:-mt-24 lg:-mt-36 relative z-20 pb-8 space-y-2">
         <MoviesList
           title={"Now Playing"}
           movies={movies.nowPlayingMovies || movies.addNowPlayingMovies}
         />
         <MoviesList
-          title={"Popular on Netflix"}
+          title={"Popular on CineMind"}
           movies={movies.popularMovies}
         />
         <MoviesList

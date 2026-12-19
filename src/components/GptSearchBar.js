@@ -1,110 +1,84 @@
-import React, { useRef, useState } from "react";
+import React from "react";
+import { useSelector } from "react-redux";
 import Language from "../utility/Language";
-import { useDispatch, useSelector } from "react-redux";
-import client from "../utility/openai";
-import { searchMovies } from "../utility/tmdbApi";
-import { addGptMovies } from "../utility/gptSlice";
 
-const GptSearchBar = () => {
-  const dispatch = useDispatch();
-  const language = useSelector((store) => store.config.lang);
-  const searchText = useRef(null);
-  const [isSearching, setIsSearching] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-
-  const handleGptSearch = async () => {
-    const query = searchText.current?.value?.trim();
-    if (!query) return;
-
-    setIsSearching(true);
-    setErrorMessage("");
-
-    try {
-      const gptInfo =
-        "Act as a Movies Recommendation system, suggest 5 movies for the query: " +
-        query +
-        ". Only give me names of 5 movies, comma separated like: Sholay, Gaddar, KGF, Dhurandar, Kalki";
-
-      const gptResults = await client.chat.completions.create({
-        model: "openai/gpt-4o-mini",
-        messages: [
-          {
-            role: "user",
-            content: gptInfo,
-          },
-        ],
-      });
-
-      const responseText = gptResults.choices[0]?.message?.content || "";
-      const gptMovies = responseText
-        .split(",")
-        .map((m) => m.trim())
-        .filter(Boolean);
-
-      if (gptMovies.length === 0) {
-        setErrorMessage("No movie suggestions received. Please try another query.");
-        setIsSearching(false);
-        return;
-      }
-
-      // Fetch dynamic TMDB results for each suggested movie
-      const promiseArray = gptMovies.map((movieName) => searchMovies(movieName));
-      const tmdbResults = await Promise.all(promiseArray);
-
-      dispatch(
-        addGptMovies({
-          movieName: gptMovies,
-          movieResults: tmdbResults,
-        })
-      );
-    } catch (error) {
-      console.error("GPT search error:", error);
-      setErrorMessage(
-        "Search failed. Please check your connection or try a different search term."
-      );
-    } finally {
-      setIsSearching(false);
-    }
-  };
+const GptSearchBar = ({
+  query,
+  onQueryChange,
+  onSearch,
+  onClear,
+  hasResults,
+  isSearching,
+  errorMessage,
+}) => {
+  const language = useSelector((store) => store.config.lang) || "en";
+  const t = Language[language] || Language.en;
+  const isEmpty = !query || !query.trim();
 
   return (
-    <div className="pt-20 md:pt-24 flex flex-col items-center px-4">
+    <div className="pt-24 sm:pt-28 md:pt-32 flex flex-col items-center px-4">
+      {/* Heading */}
+      <div className="text-center max-w-2xl mb-5">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight drop-shadow">
+          {t.gptHeading}
+        </h1>
+        <p className="text-xs sm:text-sm md:text-base text-zinc-300 mt-1.5">
+          {t.gptSubheading}
+        </p>
+      </div>
+
+      {/* Search Form */}
       <form
-        className="w-full max-w-xs sm:max-w-md md:max-w-xl lg:max-w-2xl bg-black/80 rounded-xl shadow-lg overflow-hidden"
+        className="w-full max-w-sm sm:max-w-lg md:max-w-2xl bg-black/85 border border-white/15 rounded-2xl shadow-2xl p-1.5 sm:p-2 backdrop-blur-md"
         onSubmit={(e) => {
           e.preventDefault();
-          handleGptSearch();
+          onSearch();
         }}
       >
-        <div className="flex flex-col sm:flex-row">
+        <div className="flex flex-col sm:flex-row gap-2">
           <input
             type="text"
-            ref={searchText}
+            value={query}
+            onChange={(e) => onQueryChange(e.target.value)}
             disabled={isSearching}
-            placeholder={Language[language]?.gptPlaceholder}
-            className="flex-1 p-3 sm:p-4 text-sm sm:text-base text-black rounded-t-xl sm:rounded-l-xl sm:rounded-tr-none focus:outline-none focus:ring-2 focus:ring-red-500 w-full disabled:opacity-60"
+            placeholder={t.gptPlaceholder}
+            aria-label={t.gptPlaceholder}
+            className="flex-1 px-4 py-3 text-sm sm:text-base bg-zinc-900/90 text-white placeholder-zinc-400 rounded-xl border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 w-full disabled:opacity-60"
           />
           <button
             type="submit"
-            disabled={isSearching}
-            className="bg-red-700 text-white px-5 py-3 sm:py-4 text-sm sm:text-base font-semibold hover:bg-red-800 transition-colors rounded-b-xl sm:rounded-r-xl sm:rounded-bl-none whitespace-nowrap w-full sm:w-auto disabled:opacity-50 flex items-center justify-center gap-2"
+            disabled={isSearching || isEmpty}
+            className="bg-red-600 text-white px-6 py-3 text-sm sm:text-base font-semibold hover:bg-red-700 transition-colors rounded-xl whitespace-nowrap w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg"
           >
             {isSearching ? (
               <>
-                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                <span>Searching...</span>
+                <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                <span>{t.searching}</span>
               </>
             ) : (
-              Language[language]?.search || "Search"
+              t.search
             )}
           </button>
         </div>
       </form>
 
+      {/* Inline error / validation banner */}
       {errorMessage && (
-        <p className="text-red-400 bg-black/70 px-4 py-2 rounded-md text-xs sm:text-sm mt-3 border border-red-500/30">
-          {errorMessage}
-        </p>
+        <div
+          role="alert"
+          className="w-full max-w-sm sm:max-w-lg md:max-w-2xl text-red-200 bg-red-950/80 border border-red-500/40 px-4 py-2.5 rounded-xl text-xs sm:text-sm mt-3 flex items-start justify-between gap-3"
+        >
+          <span>{errorMessage}</span>
+          {hasResults && (
+            <button
+              type="button"
+              onClick={onClear}
+              className="text-red-300 hover:text-white font-semibold underline whitespace-nowrap"
+            >
+              {t.clearBackToSuggestions}
+            </button>
+          )}
+        </div>
       )}
     </div>
   );

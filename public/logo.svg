@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" width="360" height="80" role="img" aria-label="CineMind">
+  <title>CineMind</title>
+  <desc>CineMind logo combining a cinema film reel aperture with a neural spark motif and bold CineMind wordmark.</desc>
+  <defs>
+    <linearGradient id="cm-brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E50914" />
+      <stop offset="55%" stop-color="#F92B20" />
+      <stop offset="100%" stop-color="#FF6B00" />
+    </linearGradient>
+    <linearGradient id="cm-glow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3B30" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#FF8C00" stop-opacity="0.1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Icon Container: Dark rounded square with subtle crimson border -->
+  <rect x="6" y="8" width="64" height="64" rx="16" fill="#0F0F12" stroke="url(#cm-brand-grad)" stroke-width="2.5" />
+  <rect x="9" y="11" width="58" height="58" rx="13" fill="url(#cm-glow-grad)" />
+
+  <!-- Outer Cinema Film-Reel Ring -->
+  <circle cx="38" cy="40" r="21" fill="none" stroke="url(#cm-brand-grad)" stroke-width="3" />
+
+  <!-- Film-reel Sprocket Holes (Top, Bottom, Left, Right) -->
+  <circle cx="38" cy="24" r="2.6" fill="#FFFFFF" />
+  <circle cx="38" cy="56" r="2.6" fill="#FFFFFF" />
+  <circle cx="22" cy="40" r="2.6" fill="#FFFFFF" />
+  <circle cx="54" cy="40" r="2.6" fill="#FFFFFF" />
+
+  <!-- Neural Circuit Connections -->
+  <path d="M26 30 L38 40 L50 30 M26 50 L38 40 L50 50" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+  <circle cx="26" cy="30" r="2.2" fill="#FF6B00" />
+  <circle cx="50" cy="30" r="2.2" fill="#FF6B00" />
+  <circle cx="26" cy="50" r="2.2" fill="#FF6B00" />
+  <circle cx="50" cy="50" r="2.2" fill="#FF6B00" />
+
+  <!-- Central AI Spark / Play Diamond -->
+  <path d="M38 30 L40.9 37.1 L48 40 L40.9 42.9 L38 50 L35.1 42.9 L28 40 L35.1 37.1 Z" fill="url(#cm-brand-grad)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round" />
+  <circle cx="38" cy="40" r="2.2" fill="#FFFFFF" />
+
+  <!-- Bold Wordmark: "Cine" white + "Mind" red-to-orange gradient -->
+  <text x="86" y="53" font-family="Inter, 'Helvetica Neue', Arial, system-ui, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.2">
+    <tspan fill="#FFFFFF">Cine</tspan><tspan fill="url(#cm-brand-grad)">Mind</tspan>
+  </text>
+
+  <!-- Subtle cinematic underline accent under "Mind" -->
+  <rect x="184" y="60" width="106" height="3" rx="1.5" fill="url(#cm-brand-grad)" opacity="0.9" />
+</svg>

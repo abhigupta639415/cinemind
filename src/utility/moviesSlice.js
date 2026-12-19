@@ -8,6 +8,8 @@ const moviesSlice = createSlice({
     popularMovies: null,
     topRatedMovies: null,
     upcomingMovies: null,
+    trendingMovies: null,
+    popularIndiaMovies: null,
     horrorMovies: null,
     comedyMovies: null,
     selectedMovieId: null,
@@ -28,6 +30,12 @@ const moviesSlice = createSlice({
     },
     addUpcomingMovies: (state, action) => {
       state.upcomingMovies = action.payload;
+    },
+    addTrendingMovies: (state, action) => {
+      state.trendingMovies = action.payload;
+    },
+    addPopularIndiaMovies: (state, action) => {
+      state.popularIndiaMovies = action.payload;
     },
     addHorrorMovies: (state, action) => {
       state.horrorMovies = action.payload;
@@ -60,6 +68,8 @@ export const {
   addPopularMovies,
   addTopRatedMovies,
   addUpcomingMovies,
+  addTrendingMovies,
+  addPopularIndiaMovies,
   addHorrorMovies,
   addComedyMovies,
   addTailerVideo,

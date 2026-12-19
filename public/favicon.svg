@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CineMind">
+  <title>CineMind Icon</title>
+  <defs>
+    <linearGradient id="cm-fav-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E50914" />
+      <stop offset="55%" stop-color="#F92B20" />
+      <stop offset="100%" stop-color="#FF6B00" />
+    </linearGradient>
+    <linearGradient id="cm-fav-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3B30" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#FF8C00" stop-opacity="0.1" />
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#0F0F12" stroke="url(#cm-fav-grad)" stroke-width="2.5" />
+  <rect x="5" y="5" width="54" height="54" rx="12" fill="url(#cm-fav-glow)" />
+
+  <circle cx="32" cy="32" r="20" fill="none" stroke="url(#cm-fav-grad)" stroke-width="3" />
+
+  <circle cx="32" cy="17" r="2.5" fill="#FFFFFF" />
+  <circle cx="32" cy="47" r="2.5" fill="#FFFFFF" />
+  <circle cx="17" cy="32" r="2.5" fill="#FFFFFF" />
+  <circle cx="47" cy="32" r="2.5" fill="#FFFFFF" />
+
+  <path d="M21 22 L32 32 L43 22 M21 42 L32 32 L43 42" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+  <circle cx="21" cy="22" r="2.1" fill="#FF6B00" />
+  <circle cx="43" cy="22" r="2.1" fill="#FF6B00" />
+  <circle cx="21" cy="42" r="2.1" fill="#FF6B00" />
+  <circle cx="43" cy="42" r="2.1" fill="#FF6B00" />
+
+  <path d="M32 22 L34.8 29.2 L42 32 L34.8 34.8 L32 42 L29.2 34.8 L22 32 L29.2 29.2 Z" fill="url(#cm-fav-grad)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round" />
+  <circle cx="32" cy="32" r="2.1" fill="#FFFFFF" />
+</svg>

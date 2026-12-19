@@ -69,7 +69,7 @@ const Login = () => {
       <div className='fixed inset-0 -z-10'>
         <img
           src={BG_URL}
-          alt="Netflix Background"
+          alt="CineMind Background"
           className='w-full h-full object-cover'
         />
         {/* Dark overlay for readability */}
@@ -120,7 +120,7 @@ const Login = () => {
           </button>
 
           <p className='text-sm text-gray-300 mt-2' onClick={toggleSignIn}>
-            {IsSignedIn ? "New to ABHI-FLIX?" : "Already have an account?"}{' '}
+            {IsSignedIn ? "New to CineMind?" : "Already have an account?"}{' '}
             <span className='text-blue-400 cursor-pointer hover:underline'>
               {IsSignedIn ? "Sign up now" : "Log in now"}
             </span>

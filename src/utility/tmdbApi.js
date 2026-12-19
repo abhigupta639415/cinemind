@@ -91,6 +91,35 @@ export const getMovieVideos = async (movieId) => {
 };
 
 /**
+ * Fetch Trending Movies (daily)
+ * Returns null on failure so callers can distinguish API errors from empty results.
+ */
+export const getTrendingMovies = async () => {
+  const url = `${TMDB_BASE_URL}/trending/movie/day?language=en-US`;
+  const data = await safeFetch(url);
+  return data ? data.results || [] : null;
+};
+
+/**
+ * Fetch Popular Movies in India
+ * Returns null on failure so callers can distinguish API errors from empty results.
+ */
+export const getPopularInIndiaMovies = async (page = 1) => {
+  const url = `${TMDB_BASE_URL}/discover/movie?region=IN&with_origin_country=IN&sort_by=popularity.desc&include_adult=false&language=en-US&page=${page}`;
+  const data = await safeFetch(url);
+  return data ? data.results || [] : null;
+};
+
+/**
+ * Fetch Top Rated Movies (nullable variant for error-aware UIs)
+ */
+export const getTopRatedMoviesWithStatus = async (page = 1) => {
+  const url = `${TMDB_BASE_URL}/movie/top_rated?language=en-US&page=${page}`;
+  const data = await safeFetch(url);
+  return data ? data.results || [] : null;
+};
+
+/**
  * Search TMDB Movies by Query string
  */
 export const searchMovies = async (query, page = 1) => {
