@@ -10,7 +10,7 @@ An AI-powered movie discovery and recommendation app built with **React**, **Tai
 - Dynamic movie catalog fetched from TMDB API (Now Playing, Popular, Top Rated, Upcoming, Horror, Comedy, Trending, Popular in India)
 - Hero trailer background with YouTube embed and graceful backdrop fallback
 - Movie Details & Trailer modal
-- AI-powered GPT Search with curated default suggestions, clickable prompt chips, loading skeletons, empty/error states, and reset to suggestions
+- AI-powered GPT Search with curated default suggestions, clickable prompt chips, loading skeletons, empty/error states, and reset to suggestions.
 
 ## Tech Stack
 - React & React Router
