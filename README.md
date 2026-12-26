@@ -11,6 +11,7 @@ An AI-powered movie discovery and recommendation app built with **React**, **Tai
 - Hero trailer background with YouTube embed and graceful backdrop fallback
 - Movie Details & Trailer modal
 - AI-powered GPT Search with curated default suggestions, clickable prompt chips, loading skeletons, empty/error states, and reset to suggestions.
+- Code splitting with `React.lazy` and `Suspense`: the Login and Browse pages, AI search and the movie details modal load on demand
 
 ## Tech Stack
 - React & React Router
